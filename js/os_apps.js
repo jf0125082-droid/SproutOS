@@ -68,7 +68,7 @@ A.browser = {
       if (t.search) { searchPage(t); return; }
       if (t.blocked) { blockedPage(t); return; }
       if (!t.frame) {
-        const f = document.createElement('iframe'); f.className = 'wb-frame'; f.setAttribute('referrerpolicy', 'no-referrer'); f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-downloads'); f.title = t.title; f.src = t.url;
+        const f = document.createElement('iframe'); f.className = 'wb-frame'; f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); f.allowFullscreen = true; f.title = t.title; f.src = t.url;
         f.addEventListener('load', () => { if (t.frame === f && !t.blocked) { t.loaded = true; } });
         view.appendChild(f); t.frame = f;
       }
