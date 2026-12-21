@@ -21,7 +21,6 @@ A.games = {
 };
 
 /* ---------------- Browser (real web pages, separate from Games) ---------------- */
-const QUICK = [['Google Search', 'https://www.google.com/'], ['Wikipedia', 'https://en.wikipedia.org/'], ['MDN Docs', 'https://developer.mozilla.org/'], ['Internet Archive', 'https://archive.org/'], ['OpenStreetMap', 'https://www.openstreetmap.org/'], ['Hacker News', 'https://news.ycombinator.com/'], ['GitHub', 'https://github.com/'], ['Khan Academy', 'https://www.khanacademy.org/']];
 A.browser = {
   name: 'browser', variant: 'accent', glyph: 'browser', w: 1000, h: 640, minW: 420, minH: 320, single: false,
   create(win, args) {
@@ -76,13 +75,10 @@ A.browser = {
       t.frame.hidden = false;
     }
     function homePage() {
-      const h = el('div', 'wb-home');
-      h.innerHTML = '<div class="wb-hero"><img src="logo.png" alt=""><h2>Browse the web</h2><form><input class="oinp" placeholder="Search the web or enter an address" aria-label="Search"><button class="obtn pri" type="submit">Go</button></form></div><div class="wb-quick">' +
-        QUICK.map(q => '<button data-u="' + q[1] + '"><b>' + esc(q[0][0]) + '</b><span>' + esc(q[0]) + '</span></button>').join('') + '<button data-g="1"><b>' + OS.ico.games + '</b><span>Games</span></button></div>' +
-        '<p class="onote">Some websites refuse to be shown inside another page. When that happens, use the ↗ button to open them in a regular browser tab.</p>';
+      const h = el('div', 'wb-home wb-start');
+      h.innerHTML = '<div class="wb-start-inner"><img class="wb-start-logo" src="logo.png" alt=""><h2>Browse the web</h2><form><input class="oinp" placeholder="Search Google" aria-label="Search Google"><button class="obtn pri" type="submit" aria-label="Search Google">Go</button></form></div>';
       view.appendChild(h);
       $('form', h).addEventListener('submit', e => { e.preventDefault(); const v = $('input', h).value; if (v.trim()) go(cur, v); });
-      h.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.u) go(cur, b.dataset.u); else if (b.dataset.g) OS.launch('games'); });
     }
     function adPage(t) {
       const h = el('div', 'wb-blocked');

@@ -375,10 +375,7 @@ body.nomotion *,body.nomotion *::before,body.nomotion *::after{animation-duratio
 .wb-url{flex:1;border-radius:18px!important;min-width:0}
 .wb-view{position:relative;flex:1;min-height:0}.wb-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .wb-home,.wb-blocked{position:absolute;inset:0;overflow:auto;padding:30px 20px;text-align:center}
-.wb-hero img{width:64px;height:64px;object-fit:contain}.wb-hero h2{margin:8px 0 14px}.wb-hero form{display:flex;gap:8px;max-width:520px;margin:0 auto 22px}
-.wb-quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;max-width:620px;margin:0 auto 18px}
-.wb-quick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-radius:14px;background:var(--o-card);border:1px solid var(--o-line);font-size:12.5px;font-weight:700}.wb-quick button:hover{background:var(--o-sel)}
-.wb-quick b{width:38px;height:38px;border-radius:12px;background:var(--o-acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}.wb-quick b svg{width:20px;height:20px}
+.wb-home.wb-start{display:flex;align-items:center;justify-content:center;background:var(--o-win)}.wb-start-inner{width:min(560px,100%);margin:auto}.wb-start-logo{width:58px;height:58px;object-fit:contain;margin-bottom:12px}.wb-start-inner h2{margin:0 0 22px}.wb-start-inner form{display:flex;gap:8px;max-width:520px;margin:0 auto}.wb-start-inner form input{flex:1;min-width:0}
 .wb-blocked .orow{justify-content:center}
 
 /* store category */
