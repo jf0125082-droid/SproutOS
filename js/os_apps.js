@@ -21,7 +21,7 @@ A.games = {
 };
 
 /* ---------------- Browser (real web pages, separate from Games) ---------------- */
-const QUICK = [['Brave Search', 'https://search.brave.com/'], ['Wikipedia', 'https://en.wikipedia.org/'], ['MDN Docs', 'https://developer.mozilla.org/'], ['Internet Archive', 'https://archive.org/'], ['OpenStreetMap', 'https://www.openstreetmap.org/'], ['Hacker News', 'https://news.ycombinator.com/'], ['GitHub', 'https://github.com/'], ['Khan Academy', 'https://www.khanacademy.org/']];
+const QUICK = [['Google Search', 'https://www.google.com/'], ['Wikipedia', 'https://en.wikipedia.org/'], ['MDN Docs', 'https://developer.mozilla.org/'], ['Internet Archive', 'https://archive.org/'], ['OpenStreetMap', 'https://www.openstreetmap.org/'], ['Hacker News', 'https://news.ycombinator.com/'], ['GitHub', 'https://github.com/'], ['Khan Academy', 'https://www.khanacademy.org/']];
 A.browser = {
   name: 'browser', variant: 'accent', glyph: 'browser', w: 1000, h: 640, minW: 420, minH: 320, single: false,
   create(win, args) {
@@ -34,9 +34,9 @@ A.browser = {
       v = (v || '').trim(); if (!v) return '';
       if (/^(https?:)\/\//i.test(v)) return v;
       if (/^[^\s]+\.[a-z]{2,}([\/?#:].*)?$/i.test(v) && !/\s/.test(v)) return 'https://' + v;
-      return 'https://search.brave.com/search?q=' + encodeURIComponent(v);
+      return 'https://www.google.com/search?igu=1&q=' + encodeURIComponent(v);
     };
-    const isSearch = u => /^https:\/\/search\.brave\.com\/search/.test(u || '');
+    const isSearch = u => /^https:\/\/www\.google\.com\/search/.test(u || '');
     const qOf = u => { try { return new URL(u).searchParams.get('q') || ''; } catch (e) { return ''; } };
     function newTab(u) {
       const t = { id: Math.random().toString(36).slice(2), hist: [], i: -1, title: 'New tab', frame: null, blocked: false };
@@ -90,32 +90,20 @@ A.browser = {
       view.appendChild(h);
       h.addEventListener('click', e => { const b = e.target.closest('[data-ad]'); if (!b) return; if (b.dataset.ad === 'home') go(cur, ''); else { t.adBlocked = false; t.allowOnce = true; t.title = hostOf(t.url); drawTabs(); show(); } });
     }
-    /* In-app search results. Search engines refuse to be shown inside another page
-       (a blank iframe), so SproutOS shows its own results page: matching games,
-       Wikipedia results, and one-tap links to the big search engines. */
+    /* Google Search's iframe mode keeps free web results in the SproutOS browser. */
     function searchPage(t) {
       const q = qOf(t.url), h = el('div', 'wb-blocked wb-sp');
-      h.innerHTML = '<div class="wb-results"><div class="wb-results-head"><div><h2>Search: ' + esc(q) + '</h2><p>Brave Search</p></div><span class="wb-brave-badge">B</span></div>' +
+      h.innerHTML = '<div class="wb-results"><div class="wb-results-head"><div><h2>Search: ' + esc(q) + '</h2><p>Google results inside SproutOS</p></div><span class="wb-google-badge">G</span></div>' +
         '<form class="wb-results-form"><input class="oinp" value="' + esc(q) + '" aria-label="Search again" placeholder="Search the web"><button class="obtn pri" type="submit">Search</button></form>' +
-        '<div class="wb-brave-results"><p class="onote">Searching Brave…</p></div></div>';
+        '<iframe class="wb-search-embed" title="Google search results" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" src="https://www.google.com/search?igu=1&amp;q=' + encodeURIComponent(q) + '"></iframe></div>';
       view.appendChild(h);
       $('.wb-results-form', h).addEventListener('submit', e => { e.preventDefault(); const v = $('input', e.currentTarget).value; if (v.trim()) go(cur, v); });
-      const box = $('.wb-brave-results', h);
-      if (!q) { box.innerHTML = '<p class="onote">Enter a search to see results.</p>'; return; }
-      fetch('/api/search?q=' + encodeURIComponent(q))
-        .then(async r => { const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Search failed.'); return d; })
-        .then(d => {
-          const rs = d.results || []; if (!box.isConnected) return;
-          box.innerHTML = rs.length ? '<div class="wb-result-list">' + rs.map(r => '<button class="wb-result" type="button" data-rurl="' + esc(r.url) + '"><span class="wb-result-site">' + esc(r.site || r.url) + '</span><b>' + esc(r.title || r.url) + '</b><span>' + esc(r.description || '') + '</span></button>').join('') + '</div>' : '<p class="onote">Brave did not return any results.</p>';
-        })
-        .catch(err => { if (box.isConnected) box.innerHTML = '<p class="wb-search-error">Could not load Brave results. ' + esc(err.message || 'Check the hosted search service.') + '</p>'; });
-      h.addEventListener('click', e => { const b = e.target.closest('[data-rurl]'); if (b) go(cur, b.dataset.rurl); });
     }
     function blockedPage(t) {
       const h = el('div', 'wb-blocked');
       if (t.search) {
         const q = qOf(t.url), list = ((window.SproutOS && SproutOS.catalog && SproutOS.catalog.list) || []).filter(g => q && q.toLowerCase().split(/\s+/).every(w => (g.title || '').toLowerCase().indexOf(w) >= 0)).slice(0, 8);
-        h.innerHTML = '<h3>Search: ' + esc(q) + '</h3><p>The page SproutOS is hosted on does not let it show Brave results inside the Browser, so they can\'t be displayed here. Your search is ready on Brave whenever you want it.</p><div class="orow"><button class="obtn pri" data-a="ext">See results on Brave ↗</button><button class="obtn" data-a="home">Back to start</button></div>' +
+        h.innerHTML = '<h3>Search: ' + esc(q) + '</h3><p>Google search is being blocked inside the SproutOS Browser. You can open the results directly.</p><div class="orow"><button class="obtn pri" data-a="ext">See results on Google ↗</button><button class="obtn" data-a="home">Back to start</button></div>' +
           (list.length ? '<h4 style="margin:18px 0 8px">Matching games</h4><div class="orow">' + list.map(g => '<button class="obtn" data-gq="' + esc(g.title) + '">' + esc(g.title) + '</button>').join('') + '</div>' : '');
         view.appendChild(h); h.addEventListener('click', e => { const b = e.target.closest('[data-gq]'); if (b) OS.WM.open('games', { url: 'sprout://search?q=' + encodeURIComponent(b.dataset.gq) }); });
         return;
