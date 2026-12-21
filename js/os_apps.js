@@ -43,6 +43,7 @@ A.browser = {
     }
     function go(t, u, noHist) {
       u = u ? norm(u) : '';
+      if (t.searchPage && t.url !== u) { t.searchPage.remove(); t.searchPage = null; }
       if (!noHist) { t.hist = t.hist.slice(0, t.i + 1); t.hist.push(u); t.i = t.hist.length - 1; }
       t.blocked = false; t.url = u; t.title = u ? hostOf(u) : 'New tab';
       if (t.frame) { t.frame.remove(); t.frame = null; }
@@ -58,14 +59,14 @@ A.browser = {
     }
     function show() {
       const t = cur; if (!t) return;
-      tabs.forEach(x => { if (x.frame) x.frame.hidden = x !== t; });
+      tabs.forEach(x => { if (x.frame) x.frame.hidden = x !== t; if (x.searchPage) x.searchPage.hidden = x !== t; });
       $$('.wb-home,.wb-blocked', view).forEach(n => n.remove());
       url.value = t.url || '';
       sbar.hidden = !(t.url && !t.search && !t.blocked && !t.adBlocked); if (!sbar.hidden) sbar.innerHTML = '<span>Page blank or won\'t load? Many sites refuse to be shown inside another page.</span><button class="obtn" data-a="ext">Open in a new tab ↗</button>';
       $('[data-a=back]', root).disabled = t.i <= 0; $('[data-a=fwd]', root).disabled = t.i >= t.hist.length - 1;
       if (!t.url) { homePage(); return; }
       if (t.adBlocked && !t.allowOnce) { adPage(t); return; }
-      if (t.search) { searchPage(t); return; }
+      if (t.search) { if (!t.searchPage) searchPage(t); else t.searchPage.hidden = false; return; }
       if (t.blocked) { blockedPage(t); return; }
       if (!t.frame) {
         const f = document.createElement('iframe'); f.className = 'wb-frame'; f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); f.allowFullscreen = true; f.title = t.title; f.src = t.url;
@@ -88,7 +89,8 @@ A.browser = {
     }
     /* Google Search's iframe mode keeps free web results in the SproutOS browser. */
     function searchPage(t) {
-      const q = qOf(t.url), h = el('div', 'wb-blocked wb-sp');
+      const q = qOf(t.url), h = el('div', 'wb-search-page wb-sp');
+      t.searchPage = h;
       h.innerHTML = '<div class="wb-results"><div class="wb-results-head"><div><h2>Search: ' + esc(q) + '</h2><p>Google results inside SproutOS</p></div><span class="wb-google-badge">G</span></div>' +
         '<form class="wb-results-form"><input class="oinp" value="' + esc(q) + '" aria-label="Search again" placeholder="Search the web"><button class="obtn pri" type="submit">Search</button></form>' +
         '<iframe class="wb-search-embed" title="Google search results" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="https://www.google.com/search?igu=1&amp;q=' + encodeURIComponent(q) + '"></iframe></div>';
@@ -123,11 +125,11 @@ A.browser = {
       else if (act === 'home') go(cur, '');
       else if (act === 'back' && cur.i > 0) { cur.i--; go(cur, cur.hist[cur.i], true); }
       else if (act === 'fwd' && cur.i < cur.hist.length - 1) { cur.i++; go(cur, cur.hist[cur.i], true); }
-      else if (act === 'reload' && cur.url) { cur.blocked = false; if (cur.frame) { cur.frame.remove(); cur.frame = null; } show(); }
+      else if (act === 'reload' && cur.url) { cur.blocked = false; if (cur.frame) { cur.frame.remove(); cur.frame = null; } if (cur.searchPage) { cur.searchPage.remove(); cur.searchPage = null; } show(); }
       else if (act === 'ext' && cur.url) window.open(cur.url, '_blank', 'noopener');
     });
     function close(t) {
-      if (!t) return; const i = tabs.indexOf(t); if (t.frame) t.frame.remove(); tabs.splice(i, 1);
+      if (!t) return; const i = tabs.indexOf(t); if (t.frame) t.frame.remove(); if (t.searchPage) t.searchPage.remove(); tabs.splice(i, 1);
       if (!tabs.length) { OS.WM.close(win); return; }
       if (cur === t) select(tabs[Math.max(0, i - 1)]); else drawTabs();
     }
