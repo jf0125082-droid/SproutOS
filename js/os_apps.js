@@ -91,7 +91,7 @@ A.browser = {
       const q = qOf(t.url), h = el('div', 'wb-blocked wb-sp');
       h.innerHTML = '<div class="wb-results"><div class="wb-results-head"><div><h2>Search: ' + esc(q) + '</h2><p>Google results inside SproutOS</p></div><span class="wb-google-badge">G</span></div>' +
         '<form class="wb-results-form"><input class="oinp" value="' + esc(q) + '" aria-label="Search again" placeholder="Search the web"><button class="obtn pri" type="submit">Search</button></form>' +
-        '<iframe class="wb-search-embed" title="Google search results" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox" src="https://www.google.com/search?igu=1&amp;q=' + encodeURIComponent(q) + '"></iframe></div>';
+        '<iframe class="wb-search-embed" title="Google search results" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="https://www.google.com/search?igu=1&amp;q=' + encodeURIComponent(q) + '"></iframe></div>';
       view.appendChild(h);
       $('.wb-results-form', h).addEventListener('submit', e => { e.preventDefault(); const v = $('input', e.currentTarget).value; if (v.trim()) go(cur, v); });
     }
