@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SproutOS</title>
+<meta name="claude:search" content="SproutOS is a tiny desktop operating system in the browser: setup wizard, wallpapers, windows, files, code editor, terminal, app store and a built-in browser with a games hub. It ships with about thirty playable offline games (arcade, puzzle, word, strategy, idle) and lets you bulk import thousands of game links into a fast searchable library. Soft green sprout branding with four themes. Similar to a browser-style arcade or unblocked games portal.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/games.css">
+<link rel="stylesheet" href="css/os.css">
+</head>
+<body>
+<div id="splash"><img src="logo.png" alt="SproutOS"><h1>Sprout<b>OS</b></h1><div class="bar"><i></i></div></div>
+
+<div id="win">
+  <div id="tabbar">
+    <button id="launch" aria-label="SproutOS menu"><img src="logo.png" alt=""><span>Sprout<b>OS</b></span></button>
+    <div id="tabs" role="tablist"></div>
+    <button id="newtab" aria-label="New tab" title="New tab (Alt+T)">+</button>
+    <span class="spacer"></span>
+    <span id="clock"></span>
+  </div>
+  <div id="toolbar">
+    <button class="ib" id="back" aria-label="Back" title="Back (Alt+Left)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="ib" id="fwd" aria-label="Forward" title="Forward (Alt+Right)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="ib" id="reload" aria-label="Reload" title="Reload (Alt+R)"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v5h-5"/></svg></button>
+    <button class="ib" id="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg></button>
+    <div id="omniwrap">
+      <span class="lock" id="lockico">🌱</span>
+      <input id="omni" autocomplete="off" spellcheck="false" aria-label="Address bar" placeholder="Search games or type a web address">
+      <button class="go" id="omnigo" aria-label="Go">→</button>
+      <div id="sugg"></div>
+    </div>
+    <button class="ib" id="star" aria-label="Favorite" title="Favorite"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>
+    <button class="ib" id="menu" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button>
+    <div id="loadbar"></div>
+  </div>
+  <div id="bmbar"></div>
+  <div id="viewport"></div>
+</div>
+<div id="popup" role="menu"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="js/brew_games.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/os_core.js"></script>
+<script src="js/os_langs.js"></script>
+<script src="js/os_panels.js"></script>
+<script src="js/os_apps.js"></script>
+<script src="js/os_apps2.js"></script>
+<script src="js/os_updates.js"></script>
+<script src="js/os_privacy.js"></script>
+<script src="js/os_movies.js"></script>
+<script src="js/os_tour.js"></script>
+<script src="js/os_boot.js"></script>
+</body>
+</html>
